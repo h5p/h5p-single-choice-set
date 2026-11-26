@@ -104,17 +104,26 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
 
     // sometimes an empty object is in the choices
     this.options.choices = this.options.choices.filter((choice) => choice !== undefined && !!choice.answers);
+    this.numOfChoices = this.options.choices.length;
 
-    for (let i = 0; i < this.options.choices.length; i++) {
+    this.getSlideNumText = (index) => {
+      return this.l10n.slideOfTotal
+        .replace(':num', index + 1)
+        .replace(':total', this.numOfChoices + 1);
+    }
+    
+    for (let i = 0; i < this.numOfChoices; i++) {
+      const slideNumText = this.getSlideNumText(i);
+      
       const choice = new SingleChoice(this.options.choices[i], i, this.contentId, this.options.behaviour.autoContinue);
       choice.on('finished', this.handleQuestionFinished, this);
       choice.on('alternative-selected', this.handleAlternativeSelected, this);
-      choice.appendTo(this.$choices, (i === this.currentIndex));
+      choice.appendTo(this.$choices, (i === this.currentIndex), slideNumText);
       this.choices.push(choice);
       this.$slides.push(choice.$choice);
     }
 
-    this.resultSlide = new ResultSlide(this.options.choices.length);
+    this.resultSlide = new ResultSlide(this.numOfChoices);
     this.resultSlide.appendTo(this.$choices);
     this.resultSlide.on('retry', () => {
       self.resetTask(true);
@@ -126,7 +135,7 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
     // Use the correct starting slide
     this.recklessJump(this.currentIndex);
 
-    if (this.options.choices.length === this.currentIndex) {
+    if (this.numOfChoices === this.currentIndex) {
       // Make sure results slide is displayed
       this.resultSlide.$resultSlide.addClass('h5p-sc-current-slide');
       self.$container.toggleClass('navigatable', false);
@@ -376,7 +385,7 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
       return;
     }
 
-    if (score === self.options.choices.length) {
+    if (score === this.numOfChoices) {
       self.hideButton('try-again');
     }
     else {
@@ -392,10 +401,11 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
       questions: this.choices,
       userResponses: this.userResponses,
       totalScore: this.results.corrects,
+      slideNumText: this.getSlideNumText(this.numOfChoices)
     });
 
     if (!noXAPI) {
-      self.triggerXAPIScored(score, self.options.choices.length, 'completed', true, (100 * score / self.options.choices.length) >= self.options.behaviour.passPercentage);
+      self.triggerXAPIScored(score, this.numOfChoices, 'completed', true, (100 * score / this.numOfChoices) >= self.options.behaviour.passPercentage);
     }
 
     self.trigger('resize');
@@ -622,21 +632,19 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
     self.toggleNextButton(false);
 
     const handleTransitionEnd = () => {
-      // Wait for screen reader to read out slide change before focusing
-      setTimeout(() => {
-        // on slides with answers focus on first alternative
-        // if content is root and not on result slide - always move focus
-        if (!isResultSlide && (moveFocus || self.isRoot())) {
-          $currentChoice.focusOnAlternative(0);
-        }
-        else {
-          // on last slide, focus on try again button
-          self.resultSlide.setFocus();
-        }
+      // Focus the header for screen reader accessibility
+      // if content is root and not on result slide - always move focus
+      if (!isResultSlide && (moveFocus || self.isRoot())) {
+        $currentSlide.find('.h5p-sc-question').focus();
+        console.log($currentSlide.find('.h5p-sc-question')); // TODO: remove
+      }
+      else {
+        // on last slide, focus on result slide header
+        self.resultSlide.setFocus();
+      }
 
-        $previousSlide.removeClass('h5p-sc-current-slide');
-        self.handleQueuedButtonChanges();
-      }, 400);
+      $previousSlide.removeClass('h5p-sc-current-slide');
+      self.handleQueuedButtonChanges();
     };
 
     // if should show result slide
@@ -645,12 +653,6 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
     }
 
     self.$container.toggleClass('navigatable', !isResultSlide);
-
-    // Read slide change to screen reader,
-    // so they know the context has changed
-    this.read(this.l10n.slideOfTotal
-    .replace(':num', index + 1)
-    .replace(':total', this.options.choices.length + 1));
 
     // start timing of new slide
     this.startStopWatch(index);
