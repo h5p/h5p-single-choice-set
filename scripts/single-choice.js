@@ -37,8 +37,9 @@ H5P.SingleChoiceSet.SingleChoice = (function ($, EventDispatcher, Alternative) {
    *
    * @param {jQuery} $container
    * @param {boolean} isCurrent Current slide we are on
+   * @param {string} slideNumText Sr readable text for slide position. E.g. "Slide 2 of 3"
    */
-  SingleChoice.prototype.appendTo = function ($container, isCurrent) {
+  SingleChoice.prototype.appendTo = function ($container, isCurrent, slideNumText) {
     const self = this;
     this.$container = $container;
 
@@ -47,7 +48,7 @@ H5P.SingleChoiceSet.SingleChoice = (function ($, EventDispatcher, Alternative) {
 
     this.$choice = $('<div>', {
       class: `h5p-sc-slide h5p-sc${isCurrent ? ' h5p-sc-current-slide' : ''}`,
-      css: { left: `${self.index * 100}%` },
+      css: { left: `${self.index * 150}%` },
     });
 
     const questionId = `single-choice-${self.id}-question-${self.index}`;
@@ -56,12 +57,19 @@ H5P.SingleChoiceSet.SingleChoice = (function ($, EventDispatcher, Alternative) {
       class: 'h5p-question-introduction',
     });
 
-    $introduction.append($('<div>', {
+    const $question = $('<div>', {
       id: questionId,
       class: 'h5p-sc-question',
       html: this.options.question,
-    }));
+    })
 
+    const a11yText = document.createElement('span');
+    a11yText.classList.add('h5p-sc-a11y');
+    a11yText.textContent = slideNumText;
+    a11yText.tabIndex = -1;
+
+    $question.prepend(a11yText);
+    $introduction.append($question);
     this.$choice.append($introduction);
 
     const $alternatives = $('<ul>', {
@@ -243,7 +251,7 @@ H5P.SingleChoiceSet.SingleChoice = (function ($, EventDispatcher, Alternative) {
    */
   SingleChoice.prototype.resetA11yText = function () {
     const self = this;
-    self.$choice.find('.h5p-sc-a11y').text('');
+    self.$choice.find('.h5p-sc-alternative .h5p-sc-a11y').text('');
   };
 
   /**
@@ -251,7 +259,7 @@ H5P.SingleChoiceSet.SingleChoice = (function ($, EventDispatcher, Alternative) {
    */
   SingleChoice.prototype.setA11yTextReadable = function () {
     const self = this;
-    self.$choice.find('.h5p-sc-a11y').attr('aria-hidden', false);
+    self.$choice.find('.h5p-sc-alternative .h5p-sc-a11y').attr('aria-hidden', false);
   };
 
   /**
