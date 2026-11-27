@@ -36,7 +36,7 @@ H5P.SingleChoiceSet.ResultSlide = (function ($, EventDispatcher) {
    * Focus the header for screen readers, in case there are no buttons
    */
   ResultSlide.prototype.setFocus = function () {
-    this.header?.focus();
+    this.a11yText?.focus();
   };
 
   /**
@@ -81,12 +81,12 @@ H5P.SingleChoiceSet.ResultSlide = (function ($, EventDispatcher) {
     this.$resultSlide[0].prepend(this.component);
 
     this.header = this.component.querySelector('.h5p-theme-results-title');
-    this.header.tabIndex = -1;
 
-    const a11yText = document.createElement('span');
-    a11yText.classList.add('h5p-sc-a11y');
-    a11yText.textContent = params.slideNumText;
-    this.header.prepend(a11yText);
+    this.a11yText = document.createElement('span');
+    this.a11yText.classList.add('h5p-sc-a11y');
+    this.a11yText.textContent = params.slideNumText;
+    this.a11yText.tabIndex = -1;
+    this.header.prepend(this.a11yText);
   };
 
   /**

@@ -60,13 +60,13 @@ H5P.SingleChoiceSet.SingleChoice = (function ($, EventDispatcher, Alternative) {
     const $question = $('<div>', {
       id: questionId,
       class: 'h5p-sc-question',
-      tabIndex: -1,
       html: this.options.question,
     })
 
     const a11yText = document.createElement('span');
     a11yText.classList.add('h5p-sc-a11y');
     a11yText.textContent = slideNumText;
+    a11yText.tabIndex = -1;
 
     $question.prepend(a11yText);
     $introduction.append($question);

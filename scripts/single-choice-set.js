@@ -635,8 +635,7 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
       // Focus the header for screen reader accessibility
       // if content is root and not on result slide - always move focus
       if (!isResultSlide && (moveFocus || self.isRoot())) {
-        $currentSlide.find('.h5p-sc-question').focus();
-        console.log($currentSlide.find('.h5p-sc-question')); // TODO: remove
+        $currentSlide.find('.h5p-sc-question .h5p-sc-a11y').focus();
       }
       else {
         // on last slide, focus on result slide header
