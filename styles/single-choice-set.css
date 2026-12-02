@@ -50,6 +50,15 @@
   margin-inline: 0;
 }
 
+.h5p-sc-set .h5p-sc-a11y {
+  position:absolute;
+  left:-10000px;
+  top:auto;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+}
+
 .h5p-no-frame .h5p-theme.h5p-single-choice-set.h5p-standalone .h5p-sc-set {
   padding: 0;
   margin: 0;
@@ -264,15 +273,6 @@ li.h5p-sc-alternative .h5p-sc-status {
 .h5p-sc-alternative.h5p-sc-is-wrong.h5p-sc-drummed .h5p-sc-status:after {
   content: "\e902";
   color: var(--h5p-theme-feedback-incorrect-main);
-}
-
-.h5p-sc-alternative .h5p-sc-a11y {
-  position:absolute;
-  left:-10000px;
-  top:auto;
-  width:1px;
-  height:1px;
-  overflow:hidden;
 }
 
 .h5p-sc-selected li.h5p-sc-alternative {
