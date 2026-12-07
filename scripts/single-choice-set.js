@@ -109,7 +109,7 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
     this.getSlideNumText = (index) => {
       return this.l10n.slideOfTotal
         .replace(':num', index + 1)
-        .replace(':total', this.numOfChoices + 1);
+        .replace(':total', this.numOfChoices);
     }
     
     for (let i = 0; i < this.numOfChoices; i++) {
@@ -400,8 +400,7 @@ H5P.SingleChoiceSet = (function ($, UI, Question, SingleChoice, ResultSlide, Sou
       l10n: this.l10n,
       questions: this.choices,
       userResponses: this.userResponses,
-      totalScore: this.results.corrects,
-      slideNumText: this.getSlideNumText(this.numOfChoices)
+      totalScore: this.results.corrects
     });
 
     if (!noXAPI) {

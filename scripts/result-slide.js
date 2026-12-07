@@ -36,7 +36,7 @@ H5P.SingleChoiceSet.ResultSlide = (function ($, EventDispatcher) {
    * Focus the header for screen readers, in case there are no buttons
    */
   ResultSlide.prototype.setFocus = function () {
-    this.a11yText?.focus();
+    this.header?.focus();
   };
 
   /**
@@ -46,7 +46,6 @@ H5P.SingleChoiceSet.ResultSlide = (function ($, EventDispatcher) {
    * @param {[object]} params.questions The question objects, including answers
    * @param {[object]} params.userResponses What the user has answered
    * @param {number} params.totalScore The total score
-   * @param {string} params.slideNumText Accessible text for slide number
    */
   ResultSlide.prototype.showSlide = function (params) {
     if(this.component) {
@@ -81,12 +80,6 @@ H5P.SingleChoiceSet.ResultSlide = (function ($, EventDispatcher) {
     this.$resultSlide[0].prepend(this.component);
 
     this.header = this.component.querySelector('.h5p-theme-results-title');
-
-    this.a11yText = document.createElement('span');
-    this.a11yText.classList.add('h5p-sc-a11y');
-    this.a11yText.textContent = params.slideNumText;
-    this.a11yText.tabIndex = -1;
-    this.header.prepend(this.a11yText);
   };
 
   /**
