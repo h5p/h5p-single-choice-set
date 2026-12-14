@@ -1,53 +1,53 @@
 {
   "semantics": [
     {
-      "label": "List of questions",
-      "entity": "question",
+      "label": "Liosta ceisteanna",
+      "entity": "ceist",
       "widgets": [
         {
-          "label": "Default"
+          "label": "Réamhshocrú"
         },
         {
-          "label": "Textual"
+          "label": "Téacsúil"
         }
       ],
       "field": {
-        "label": "Question &amp; alternatives",
+        "label": "Ceist &amp; roghanna eile",
         "fields": [
           {
-            "label": "Question"
+            "label": "Ceist"
           },
           {
-            "label": "Alternatives - first alternative is the correct one.",
-            "entity": "answer",
+            "label": "Roghanna eile - is í an chéad rogha atá ceart.",
+            "entity": "freagra",
             "field": {
-              "label": "Alternative"
+              "label": "Rogha eile"
             }
           }
         ]
       }
     },
     {
-      "label": "Overall Feedback",
+      "label": "Aiseolas iomlán",
       "fields": [
         {
           "widgets": [
             {
-              "label": "Default"
+              "label": "Réamhshocrú"
             }
           ],
-          "label": "Define custom feedback for any score range",
-          "description": "Click the \"Add range\" button to add as many ranges as you need. Example: 0-20% Bad score, 21-91% Average Score, 91-100% Great Score!",
-          "entity": "range",
+          "label": "Sainmhínigh aiseolas saincheaptha d'aon raon scóranna",
+          "description": "Cliceáil an cnaipe \"Cuir raon leis\" leis an méid raonta atá uait a chur leis. Sampla: 0-20% Drochscór, 21-91% Meánscór, 91-100% An-Scór!",
+          "entity": "raon",
           "field": {
             "fields": [
               {
-                "label": "Score Range"
+                "label": "Raon Scóranna"
               },
               {},
               {
-                "label": "Feedback for defined score range",
-                "placeholder": "Fill in the feedback"
+                "label": "Aiseolas do raon sainmhínithe scóranna",
+                "placeholder": "Scríobh aiseolas"
               }
             ]
           }
@@ -55,123 +55,123 @@
       ]
     },
     {
-      "label": "Behavioural settings",
+      "label": "Socruithe iompraíochta",
       "fields": [
         {
-          "label": "Auto continue",
-          "description": "Automatically go to next question when alternative is selected. This needs to be turned off to make the content fully accessible when using a screen reader."
+          "label": "Lean ar aghaidh go huathoibríoch",
+          "description": "Téigh go huathoibríoch chuig an gcéad cheist eile nuair a roghnaítear freagra. Caithfear é seo a mhúchadh leis an ábhar a dhéanamh inrochtana ina iomlán agus léitheoir scáileáin in úsáid."
         },
         {
-          "label": "Timeout on correct answers",
-          "description": "Value in milliseconds"
+          "label": "Am istigh ar fhreagraí cearta",
+          "description": "Luach i milleasoicindí"
         },
         {
-          "label": "Timeout on wrong answers",
-          "description": "Value in milliseconds"
+          "label": "Am istigh ar fhreagraí míchearta",
+          "description": "Luach i milleasoicindí"
         },
         {
-          "label": "Enable sound effects"
+          "label": "Cumasaigh fuaimeanna"
         },
         {
-          "label": "Enable retry button"
+          "label": "Cumasaigh cnaipe atrialach"
         },
         {
-          "label": "Enable show solution button",
-          "description": "This feature is not applicable when the new look and feel is enabled."
+          "label": "Cumasaigh cnaipe taispeána freagra",
+          "description": "Ní bhíonn an ghné seo i bhfeidhm nuair a bhíonn an dearadh nua cumasaithe."
         },
         {
-          "label": "Pass percentage",
-          "description": "Percentage of Total score required for passing the quiz."
+          "label": "Céatadán pasála",
+          "description": "Céatadán den scór iomlán a theastaíonn le pas a fháil i dtráth na gceist."
         }
       ]
     },
     {
-      "label": "Localize single choice set",
+      "label": "Logánaigh seit aon rogha",
       "fields": [
         {
-          "label": "Label for the \"Next\" button",
+          "label": "Lipéad don chnaipe \"Ar aghaidh\"",
           "default": "Ar aghaidh"
         },
         {
-          "label": "Visual label for the \"Next\" button",
+          "label": "Lipéad físiúil don chnaipe \"Ar aghaidh\"",
           "default": "Ar aghaidh"
         },
         {
-          "label": "Label for the \"Show results\" button",
+          "label": "Lipéad don chnaipe \"Taispeáin torthaí\"",
           "default": "Taispeáin torthaí"
         },
         {
-          "label": "Label for the \"Retry\" button",
+          "label": "Lipéad don chnaipe \"Atriail\"",
           "default": "Atriail"
         },
         {
-          "label": "Title for the show solution view",
+          "label": "Teideal don radharc taispeána freagra",
           "default": "Freagraí"
         },
         {
-          "label": "Readspeaker text for correct answer",
+          "label": "Téacs téacs go teanga don fhreagra ceart",
           "default": "Ceart!"
         },
         {
-          "label": "Readspeaker text for incorrect answer",
+          "label": "Téacs téacs go teanga don fhreagra mícheart",
           "default": "Mícheart!"
         },
         {
-          "label": "Option should have been selected",
+          "label": "Ba cheart an rogha a roghnú",
           "default": "Ba cheart a roghnú"
         },
         {
-          "label": "Option should not have been selected",
-          "default": "Níor cheart a mhúchadh"
+          "label": "Níor cheart an rogha a roghnú",
+          "default": "Níor cheart a roghnú"
         },
         {
-          "label": "Label for the \"mute\" button, to disable feedback sound",
+          "label": "Lipéad don chnaipe \"Múch fuaim\", le fuaim aiseolais a dhíchumasú",
           "default": "Múch fuaim"
         },
         {
-          "label": "Label for the \"Close\" button",
+          "label": "Lipéad don chnaipe \"Dún\"",
           "default": "Dún"
         },
         {
-          "label": "Slide number text",
-          "description": "Announces current slide and total number of slides, variables are :num and :total",
+          "label": "Téacs uimhir shleamhnáin",
+          "description": "Fógraítear an sleamhnán reatha agus líon iomlán na sleamhnán, athróga ná :num agus :total",
           "default": "Sleamhnán :num de :total"
         },
         {
-          "label": "Textual representation of the score bar for those using a readspeaker",
-          "default": "Fuair tú :num as :total points"
+          "label": "Léiriú téacs den scór dóibh siúd atá ag úsáid téacs go teanga",
+          "default": "Fuair tú :num as :total pointe"
         },
         {
-          "label": "Label for the question number in the solution list",
-          "description": "Announces current question index in solution list, variables are :num",
+          "label": "Lipéad d'uimhir na ceiste sa liosta freagraí",
+          "description": "Fógraítear innéacs na ceiste reatha sa liosta freagraí, athróga ná :num",
           "default": "Ceist :num"
         },
         {
-          "label": "Assistive technology description for \"Show Solution\" button",
-          "default": "Taispeán an freagra"
+          "label": "Cur síos teicneolaíochta cúnta don chnaipe \"Taispeáin freagra\"",
+          "default": "Taispeáin an freagra. Marcálfar an tasc leis an bhfreagra ceart."
         },
         {
-          "label": "Assistive technology description for \"Retry\" button",
-          "default": "Atriail an tasc"
+          "label": "Cur síos teicneolaíochta cúnta don chnaipe \"Atriail\"",
+          "default": "Atriail an tasc. Athshocraigh gach freagra agus tosaigh an tasc arís ón tús."
         },
         {
-          "label": "The main header of the result screen",
+          "label": "Príomhcheannteideal scáileán na dtorthaí",
           "default": "Do thoradh:"
         },
         {
-          "label": "The score header of the result screen",
-          "default": ":score of :maxScore ceart"
+          "label": "Ceannteideal scóranna scáileán na dtorthaí",
+          "default": ":score as :maxScore ceart"
         },
         {
-          "label": "The Question header of the result screen table",
+          "label": "Ceannteideal ceisteanna thábla scáileán na dtorthaí",
           "default": "Ceist"
         },
         {
-          "label": "The Score header of the result screen table",
+          "label": "Ceannteideal scóranna thábla scáileán na dtorthaí",
           "default": "Scór"
         },
         {
-          "label": "Correct answer introduction",
+          "label": "Réamhrá don fhreagra ceart",
           "default": "Freagra ceart"
         }
       ]
