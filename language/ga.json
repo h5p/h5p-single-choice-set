@@ -1,0 +1,180 @@
+{
+  "semantics": [
+    {
+      "label": "Liosta ceisteanna",
+      "entity": "ceist",
+      "widgets": [
+        {
+          "label": "Réamhshocrú"
+        },
+        {
+          "label": "Téacsúil"
+        }
+      ],
+      "field": {
+        "label": "Ceist &amp; roghanna eile",
+        "fields": [
+          {
+            "label": "Ceist"
+          },
+          {
+            "label": "Roghanna eile - is í an chéad rogha atá ceart.",
+            "entity": "freagra",
+            "field": {
+              "label": "Rogha eile"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "Aiseolas iomlán",
+      "fields": [
+        {
+          "widgets": [
+            {
+              "label": "Réamhshocrú"
+            }
+          ],
+          "label": "Sainmhínigh aiseolas saincheaptha d'aon raon scóranna",
+          "description": "Cliceáil an cnaipe \"Cuir raon leis\" leis an méid raonta atá uait a chur leis. Sampla: 0-20% Drochscór, 21-91% Meánscór, 91-100% An-Scór!",
+          "entity": "raon",
+          "field": {
+            "fields": [
+              {
+                "label": "Raon Scóranna"
+              },
+              {},
+              {
+                "label": "Aiseolas do raon sainmhínithe scóranna",
+                "placeholder": "Scríobh aiseolas"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "Socruithe iompraíochta",
+      "fields": [
+        {
+          "label": "Lean ar aghaidh go huathoibríoch",
+          "description": "Téigh go huathoibríoch chuig an gcéad cheist eile nuair a roghnaítear freagra. Caithfear é seo a mhúchadh leis an ábhar a dhéanamh inrochtana ina iomlán agus léitheoir scáileáin in úsáid."
+        },
+        {
+          "label": "Am istigh ar fhreagraí cearta",
+          "description": "Luach i milleasoicindí"
+        },
+        {
+          "label": "Am istigh ar fhreagraí míchearta",
+          "description": "Luach i milleasoicindí"
+        },
+        {
+          "label": "Cumasaigh fuaimeanna"
+        },
+        {
+          "label": "Cumasaigh cnaipe atrialach"
+        },
+        {
+          "label": "Cumasaigh cnaipe taispeána freagra",
+          "description": "Ní bhíonn an ghné seo i bhfeidhm nuair a bhíonn an dearadh nua cumasaithe."
+        },
+        {
+          "label": "Céatadán pasála",
+          "description": "Céatadán den scór iomlán a theastaíonn le pas a fháil i dtráth na gceist."
+        }
+      ]
+    },
+    {
+      "label": "Logánaigh seit aon rogha",
+      "fields": [
+        {
+          "label": "Lipéad don chnaipe \"Ar aghaidh\"",
+          "default": "Ar aghaidh"
+        },
+        {
+          "label": "Lipéad físiúil don chnaipe \"Ar aghaidh\"",
+          "default": "Ar aghaidh"
+        },
+        {
+          "label": "Lipéad don chnaipe \"Taispeáin torthaí\"",
+          "default": "Taispeáin torthaí"
+        },
+        {
+          "label": "Lipéad don chnaipe \"Atriail\"",
+          "default": "Atriail"
+        },
+        {
+          "label": "Teideal don radharc taispeána freagra",
+          "default": "Freagraí"
+        },
+        {
+          "label": "Téacs téacs go teanga don fhreagra ceart",
+          "default": "Ceart!"
+        },
+        {
+          "label": "Téacs téacs go teanga don fhreagra mícheart",
+          "default": "Mícheart!"
+        },
+        {
+          "label": "Ba cheart an rogha a roghnú",
+          "default": "Ba cheart a roghnú"
+        },
+        {
+          "label": "Níor cheart an rogha a roghnú",
+          "default": "Níor cheart a roghnú"
+        },
+        {
+          "label": "Lipéad don chnaipe \"Múch fuaim\", le fuaim aiseolais a dhíchumasú",
+          "default": "Múch fuaim"
+        },
+        {
+          "label": "Lipéad don chnaipe \"Dún\"",
+          "default": "Dún"
+        },
+        {
+          "label": "Téacs uimhir shleamhnáin",
+          "description": "Fógraítear an sleamhnán reatha agus líon iomlán na sleamhnán, athróga ná :num agus :total",
+          "default": "Sleamhnán :num de :total"
+        },
+        {
+          "label": "Léiriú téacs den scór dóibh siúd atá ag úsáid téacs go teanga",
+          "default": "Fuair tú :num as :total pointe"
+        },
+        {
+          "label": "Lipéad d'uimhir na ceiste sa liosta freagraí",
+          "description": "Fógraítear innéacs na ceiste reatha sa liosta freagraí, athróga ná :num",
+          "default": "Ceist :num"
+        },
+        {
+          "label": "Cur síos teicneolaíochta cúnta don chnaipe \"Taispeáin freagra\"",
+          "default": "Taispeáin an freagra. Marcálfar an tasc leis an bhfreagra ceart."
+        },
+        {
+          "label": "Cur síos teicneolaíochta cúnta don chnaipe \"Atriail\"",
+          "default": "Atriail an tasc. Athshocraigh gach freagra agus tosaigh an tasc arís ón tús."
+        },
+        {
+          "label": "Príomhcheannteideal scáileán na dtorthaí",
+          "default": "Do thoradh:"
+        },
+        {
+          "label": "Ceannteideal scóranna scáileán na dtorthaí",
+          "default": ":score as :maxScore ceart"
+        },
+        {
+          "label": "Ceannteideal ceisteanna thábla scáileán na dtorthaí",
+          "default": "Ceist"
+        },
+        {
+          "label": "Ceannteideal scóranna thábla scáileán na dtorthaí",
+          "default": "Scór"
+        },
+        {
+          "label": "Réamhrá don fhreagra ceart",
+          "default": "Freagra ceart"
+        }
+      ]
+    }
+  ]
+}
